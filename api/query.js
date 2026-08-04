@@ -16,7 +16,7 @@ export default async function handler(req, res) {
   try {
     const [standingsRes, finishedRes, scheduledRes] = await Promise.all([
       fetch(`${FOOTBALL_API_BASE}/competitions/PL/standings`, { headers }),
-      fetch(`${FOOTBALL_API_BASE}/teams/${ARSENAL_TEAM_ID}/matches?status=FINISHED&limit=15`, { headers }),
+      fetch(`${FOOTBALL_API_BASE}/teams/${ARSENAL_TEAM_ID}/matches?status=FINISHED&season=2025&limit=15`, { headers }),
       fetch(`${FOOTBALL_API_BASE}/teams/${ARSENAL_TEAM_ID}/matches?status=SCHEDULED&limit=5`, { headers })
     ])
 

@@ -1,15 +1,15 @@
 :root {
-  --bg: #0B120E;
-  --surface: #141C17;
-  --surface-raised: #182420;
-  --line: #263A2C;
-  --chalk: #EDEAE2;
-  --muted: #8A9A8C;
-  --gold: #D3A048;
-  --gold-dim: #8C6E3C;
-  --loss: #B5544A;
-  --win: #5C9268;
-  --draw: #8A9A8C;
+  --bg: #061428;
+  --surface: #0D1F3A;
+  --surface-raised: #112648;
+  --line: #1E3A66;
+  --chalk: #F5F1E8;
+  --muted: #7C93B8;
+  --gold: #EF0107;
+  --gold-dim: #9E0105;
+  --loss: #7C93B8;
+  --win: #4C9A5B;
+  --draw: #7C93B8;
 }
 
 * { box-sizing: border-box; }
@@ -17,7 +17,7 @@
 body {
   margin: 0;
   background: var(--bg);
-  background-image: radial-gradient(circle at 50% -10%, rgba(211,160,72,0.06), transparent 45%);
+  background-image: radial-gradient(circle at 50% -10%, rgba(239,1,7,0.08), transparent 45%);
   color: var(--chalk);
   font-family: 'Inter', sans-serif;
   min-height: 100vh;
@@ -40,7 +40,7 @@ body {
   position: absolute;
   top: -20px; left: 50%;
   width: 340px; height: 340px;
-  border: 1px solid rgba(237,234,226,0.05);
+  border: 1px solid rgba(245,241,232,0.06);
   border-radius: 50%;
   transform: translateX(-50%);
   pointer-events: none;
@@ -110,9 +110,9 @@ body {
   font-weight: 700;
 }
 
-.chip.W { background: rgba(92,146,104,0.2); color: var(--win); }
-.chip.D { background: rgba(138,154,140,0.2); color: var(--draw); }
-.chip.L { background: rgba(181,84,74,0.2); color: var(--loss); }
+.chip.W { background: rgba(76,154,91,0.2); color: var(--win); }
+.chip.D { background: rgba(124,147,184,0.2); color: var(--draw); }
+.chip.L { background: rgba(239,1,7,0.15); color: var(--gold); }
 
 .query-box {
   background: var(--surface);
@@ -155,7 +155,7 @@ body {
 
 .ask-btn {
   background: var(--gold);
-  color: #0B120E;
+  color: #F5F1E8;
   border: none;
   border-radius: 5px;
   padding: 9px 18px;
@@ -216,7 +216,7 @@ body {
   white-space: pre-wrap;
 }
 
-.error-text { color: var(--loss); font-size: 13px; margin-top: 12px; }
+.error-text { color: var(--gold); font-size: 13px; margin-top: 12px; }
 
 .loading { color: var(--muted); font-size: 13px; margin-top: 16px; }
 

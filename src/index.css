@@ -1,0 +1,225 @@
+:root {
+  --bg: #0B120E;
+  --surface: #141C17;
+  --surface-raised: #182420;
+  --line: #263A2C;
+  --chalk: #EDEAE2;
+  --muted: #8A9A8C;
+  --gold: #D3A048;
+  --gold-dim: #8C6E3C;
+  --loss: #B5544A;
+  --win: #5C9268;
+  --draw: #8A9A8C;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  background-image: radial-gradient(circle at 50% -10%, rgba(211,160,72,0.06), transparent 45%);
+  color: var(--chalk);
+  font-family: 'Inter', sans-serif;
+  min-height: 100vh;
+}
+
+.app {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 32px 20px 64px;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 28px;
+  position: relative;
+}
+
+.header::before {
+  content: "";
+  position: absolute;
+  top: -20px; left: 50%;
+  width: 340px; height: 340px;
+  border: 1px solid rgba(237,234,226,0.05);
+  border-radius: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 42px;
+  letter-spacing: 2px;
+  color: var(--chalk);
+  margin: 0;
+  position: relative;
+}
+
+.title span { color: var(--gold); }
+
+.subtitle {
+  color: var(--muted);
+  font-size: 13px;
+  letter-spacing: 0.5px;
+  margin-top: 4px;
+}
+
+.snapshot {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.snap-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 14px 10px;
+  text-align: center;
+}
+
+.snap-label {
+  font-size: 10px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.snap-value {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 20px;
+  color: var(--gold);
+  font-weight: 700;
+}
+
+.form-chips {
+  display: flex;
+  gap: 5px;
+  justify-content: center;
+  margin-top: 6px;
+}
+
+.chip {
+  width: 20px; height: 20px;
+  border-radius: 3px;
+  font-size: 10px;
+  font-family: 'JetBrains Mono', monospace;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700;
+}
+
+.chip.W { background: rgba(92,146,104,0.2); color: var(--win); }
+.chip.D { background: rgba(138,154,140,0.2); color: var(--draw); }
+.chip.L { background: rgba(181,84,74,0.2); color: var(--loss); }
+
+.query-box {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 4px;
+  position: relative;
+}
+
+.query-box::before {
+  content: "TEAM SHEET // QUERY";
+  position: absolute;
+  top: -9px; left: 12px;
+  background: var(--bg);
+  padding: 0 6px;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  color: var(--gold-dim);
+}
+
+.query-input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  color: var(--chalk);
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  padding: 16px 12px;
+  outline: none;
+  resize: none;
+}
+
+.query-input::placeholder { color: var(--muted); }
+
+.query-footer {
+  display: flex;
+  justify-content: flex-end;
+  padding: 0 8px 8px;
+}
+
+.ask-btn {
+  background: var(--gold);
+  color: #0B120E;
+  border: none;
+  border-radius: 5px;
+  padding: 9px 18px;
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+  font-family: 'Inter', sans-serif;
+}
+
+.ask-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.smart-queries {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0 20px;
+}
+
+.smart-btn {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  border-radius: 20px;
+  padding: 7px 14px;
+  font-size: 12px;
+  cursor: pointer;
+  font-family: 'Inter', sans-serif;
+}
+
+.smart-btn:hover { border-color: var(--gold-dim); color: var(--chalk); }
+
+.answer-card {
+  margin-top: 24px;
+  background: var(--surface-raised);
+  border: 1px solid var(--line);
+  border-top: 2px solid var(--gold);
+  border-radius: 6px;
+  padding: 20px;
+  animation: fadein 0.3s ease;
+}
+
+@keyframes fadein {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.answer-label {
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  color: var(--gold-dim);
+  margin-bottom: 10px;
+}
+
+.answer-text {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--chalk);
+  white-space: pre-wrap;
+}
+
+.error-text { color: var(--loss); font-size: 13px; margin-top: 12px; }
+
+.loading { color: var(--muted); font-size: 13px; margin-top: 16px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .answer-card { animation: none; }
+}
